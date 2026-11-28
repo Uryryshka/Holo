@@ -17,7 +17,6 @@ public:
         }
     }
 
-    // Возвращает true, если запрос разрешён, и списывает `tokens` (по умолчанию 1).
     bool Allow(const std::string& client_id, double tokens = 1.0,
                Clock::time_point now = Clock::now()) {
         if (tokens <= 0.0) {
@@ -60,8 +59,7 @@ private:
 };
 
 int main() {
-    // Лимит: до 5 запросов в пике, пополнение со скоростью 2 запроса/сек.
-    TokenBucketRateLimiter limiter(5.0, 2.0);
+    TokenBucketRateLimiter limiter(5.0, 2.0); // Лимит: до 5 запросов в пике, пополнение со скоростью 2 запроса/сек.
     auto t0 = Clock::now();
 
     for (int i = 1; i <= 7; ++i) {
